@@ -930,7 +930,7 @@ function About() {
   technology.
 </p>
 
-          <a className="text-arrow" href="https://drive.google.com/file/d/1ALjkdGBkDeCD0fBCaoN7wpwBKbuYgq2b/view?usp=sharing" target="_blank" rel="noreferrer">View my resume ↗</a>
+          <a className="text-arrow" href="https://drive.google.com/file/d/13fQGF0e4qrPyDRc0v86LElmkeLli_qk9/view?usp=sharing" target="_blank" rel="noreferrer">View my resume ↗</a>
         </div>
       </section>
       <section className="about-interests">
