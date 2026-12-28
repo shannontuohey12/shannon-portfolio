@@ -464,9 +464,9 @@ function Header() {
               {label}
             </NavLink>
           ))}
-          <a className="nav-email" href="/contact">
+          <Link className="nav-email" href="/contact">
             Contact  ↗
-          </a>
+          </Link>
         </nav>
       </div>
     </header>
@@ -1086,5 +1086,9 @@ function Portfolio() {
 }
 
 export default function App() {
-  return <BrowserRouter><Portfolio /></BrowserRouter>;
+  return (
+    <BrowserRouter basename="/shannon-portfolio">
+      <Portfolio />
+    </BrowserRouter>
+  );
 }
