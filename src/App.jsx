@@ -428,30 +428,36 @@ caseStudy: [
   }
 ];
 
+
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const location = useLocation();
 
   const links = [
     ['Work', '/work'],
     ['About', '/about'],
     ['Art', '/art'],
-   
   ];
 
   return (
     <header className="site-header">
       <div className="nav-inner">
-        <Link to="/" className="wordmark" onClick={() => setMenuOpen(false)}>
+        <Link
+          to="/"
+          className="wordmark"
+          onClick={() => setMenuOpen(false)}
+        >
           shannon<span>®</span>
         </Link>
+
         <button
           className="menu-button"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle navigation"
+          type="button"
         >
           {menuOpen ? 'Close' : 'Menu'}
         </button>
+
         <nav className={menuOpen ? 'main-nav is-open' : 'main-nav'}>
           {links.map(([label, path]) => (
             <NavLink
@@ -459,14 +465,24 @@ function Header() {
               to={path}
               end
               onClick={() => setMenuOpen(false)}
-              className={({ isActive }) => isActive ? 'nav-active' : ''}
+              className={({ isActive }) =>
+                isActive ? 'nav-active' : ''
+              }
             >
               {label}
             </NavLink>
           ))}
-          <Link className="nav-email" to="/contact">
-            Contact  ↗
-          </Link>
+
+          <NavLink
+            to="/contact"
+            end
+            onClick={() => setMenuOpen(false)}
+            className={({ isActive }) =>
+              `nav-email ${isActive ? 'nav-active' : ''}`
+            }
+          >
+            Contact ↗
+          </NavLink>
         </nav>
       </div>
     </header>
@@ -639,9 +655,17 @@ function Home() {
         <p className="hero-overline">UX Design · Development · Analytics </p>
         <h1>Hi, I’m Shannon.<br /><span>User-centered designer.</span></h1>
         <div className="hero-bottom">
-          <p>
-            Computer Science student interested in UX, product design, and the intersection of technology and visual art. Skilled in development and interface design, currently pursuing my BS in Computer Science & MS in Business Analytics and Intelligence @ SUNY New Paltz.
-          </p>
+          
+<p>
+  I'm a Computer Science student at SUNY New Paltz interested in UX,
+  product design, and the intersection of technology and visual art.
+  After completing a UX Design internship at Canon USA, I'm excited
+  to keep exploring how research, design, and technology can come
+  together to create better digital experiences. I'm also pursuing
+  my MS in Business Analytics, with a concentration in Business
+  Intelligence.
+</p>
+
           <Link to="/work" className="round-link">View<br />my work <span>↘</span></Link>
         </div>
       </section>
@@ -878,15 +902,34 @@ function About() {
         </div>
         <div className="about-text">
           <h2>A bit about me</h2>
-          <p>
-            I’m studying Computer Science at SUNY New Paltz, with minors in Digital Design and Fabrication and Art Studio. I’m interested in UX and product design, accessibility, and the ways technology and visual design can work together.
-          </p>
-          <p>
-            I started out studying graphic design and art before moving into computer science. I’m interested in combining these areas to create digital products that are useful, accessible, and easy to use.
-          </p>
-          <p>
-            My work includes user research, interface design, prototyping, and development. I also enjoy exploring visual ideas through painting, illustration, and creative coding.
-          </p>
+          
+<p>
+  I'm studying Computer Science at SUNY New Paltz, with minors in
+  Digital Design and Fabrication and Art Studio. I recently completed
+  a UX Design internship at Canon USA, where I worked on user
+  research, interface design, usability testing, and improving
+  digital experiences. I'm also pursuing my MS in Business Analytics
+  with a concentration in Business Intelligence.
+</p>
+
+<p>
+  I originally started out studying graphic design and art before
+  switching to computer science. I've always enjoyed finding ways
+  to bring creativity and technology together, especially through
+  designing products that are intuitive, accessible, and enjoyable
+  to use.
+</p>
+
+<p>
+  I'm interested in the full design process, from research and
+  brainstorming to prototyping and development. Outside of tech,
+  I enjoy painting, illustration, and experimenting with different
+  creative mediums. I'm currently looking for a Summer 2027
+  internship where I can continue learning, contribute to meaningful
+  projects, and grow my experience across UX, product design, and
+  technology.
+</p>
+
           <a className="text-arrow" href="https://drive.google.com/file/d/1ALjkdGBkDeCD0fBCaoN7wpwBKbuYgq2b/view?usp=sharing" target="_blank" rel="noreferrer">View my resume ↗</a>
         </div>
       </section>

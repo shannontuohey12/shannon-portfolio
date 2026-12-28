@@ -583,3 +583,11 @@ img { max-width: 100%; }
     padding-top: 4rem;
   }
 }
+
+
+.main-nav .nav-email {
+  position: relative;
+  z-index: 10;
+  pointer-events: auto;
+  cursor: pointer;
+}
