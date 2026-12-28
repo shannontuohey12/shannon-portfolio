@@ -464,7 +464,7 @@ function Header() {
               {label}
             </NavLink>
           ))}
-          <Link className="nav-email" href="/contact">
+          <Link className="nav-email" to="/contact">
             Contact  ↗
           </Link>
         </nav>
